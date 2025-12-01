@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  # 静态资源配置
+  web:
+    resources:
+      static-locations: classpath:/static/
+      add-mappings: true
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/story_platform?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: miyu0424
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.storyplatform.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 跨域配置
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:5173
+
+# JWT配置
+jwt:
+  secret: your-secret-key-change-this-in-production
+  expiration: 86400000
+
+# AI API配置
+ai-api:
+  # DeepSeek API配置
+  deepseek:
+    key: sk-480337bee91049f097ba4f45d6d90ef8
+  # 通义万象API配置
+  tongyi:
+    key: sk-5c38287309d649bda178c25aa7ce3bf8
+
+# 故事图片配置
+story:
+  image:
+    storage-path: ./static/images/
+  audio:
+    storage-path: ./static/audio/
+  
+
+
+  

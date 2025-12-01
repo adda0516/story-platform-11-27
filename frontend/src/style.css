@@ -1,0 +1,216 @@
+:root {
+  /* 淡黄色主题配色方案 */
+  --primary-yellow: #FFD166;    /* 主淡黄色 */
+  --secondary-yellow: #FFE082;  /* 次要淡黄色 */
+  --accent-yellow: #FFC107;     /* 强调淡黄色 */
+  --light-yellow: #FFF9E0;      /* 浅淡黄色 */
+  --dark-yellow: #F59E0B;       /* 深淡黄色 */
+  --background-color: #FFF9F0;  /* 温暖的背景色 */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --border-radius: 16px;        /* 大圆角设计 */
+  --shadow-light: 0 4px 12px rgba(255, 209, 102, 0.2);
+  --shadow-medium: 0 6px 20px rgba(255, 209, 102, 0.3);
+  
+  /* 字体设置 */
+  font-family: 'Comic Sans MS', '幼圆', '微软雅黑', sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color: var(--text-primary);
+  background-color: var(--background-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-yellow);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-yellow);
+  transform: translateY(-2px);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--background-color);
+  background-image: 
+    linear-gradient(135deg, var(--light-yellow) 0%, rgba(255, 249, 240, 0.8) 50%, var(--light-yellow) 100%),
+    radial-gradient(circle at 20% 80%, rgba(255, 209, 102, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 193, 7, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+  overflow-x: hidden;
+  box-shadow: inset 0 0 100px rgba(255, 209, 102, 0.1);
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--primary-yellow);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* 按钮基础样式 */
+button {
+  border-radius: var(--border-radius);
+  border: 2px solid transparent;
+  padding: 0.8em 1.5em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  background: linear-gradient(135deg, var(--primary-yellow), var(--secondary-yellow));
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+  border-image: linear-gradient(135deg, var(--accent-yellow), var(--dark-yellow)) 1;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--accent-yellow), var(--primary-yellow));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+/* 应用容器 */
+#app {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+/* 卡片通用样式 */
+.card {
+  background: linear-gradient(135deg, white, var(--light-yellow));
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1.5em;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, var(--primary-yellow), var(--secondary-yellow)) 1;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+  border-image: linear-gradient(135deg, var(--accent-yellow), var(--primary-yellow)) 1;
+}
+
+/* 输入框通用样式 */
+input, textarea {
+  border-radius: var(--border-radius);
+  border: 2px solid #f0f0f0;
+  padding: 0.8em 1em;
+  font-family: inherit;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-yellow);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 209, 102, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-yellow);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-yellow);
+}
+
+/* 动画效果 */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulsing {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+  }
+}
